@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Panel | HelpCircle{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <h2>Admin Dashboard</h2>
+    <p class="text-muted">Manage HelpCircle opportunities.</p>
+
+    <h4 class="mt-4">Pending Opportunities</h4>
+
+    {% for opportunity in opportunities %}
+    <div class="feature-card mb-3">
+        <h5>{{ opportunity.title }}</h5>
+        <p>Provider: {{ opportunity.provider_name }}</p>
+        <p>Category: {{ opportunity.category }}</p>
+        <p>Location: {{ opportunity.location }}, Pune</p>
+        <p>{{ opportunity.description }}</p>
+
+        <form method="POST" action="/admin/opportunity/{{ opportunity.id }}">
+            <button name="status" value="Approved" class="btn btn-success">
+                Approve
+            </button>
+            <button name="status" value="Rejected" class="btn btn-danger">
+                Reject
+            </button>
+        </form>
+    </div>
+    {% else %}
+    <p class="text-muted">No pending opportunities.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

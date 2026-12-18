@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% block title %}Manage Applications | HelpCircle{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <h2>Manage Volunteer Applications</h2>
+
+    {% for application in applications %}
+    <div class="feature-card mb-3">
+        <h5>{{ application.volunteer_name }}</h5>
+        <p>Opportunity: {{ application.title }}</p>
+        <p>Email: {{ application.email }}</p>
+        <p>Status: {{ application.status }}</p>
+
+        {% if application.status == "Pending" %}
+        <form method="POST" action="/application/{{ application.id }}/update">
+            <button name="status" value="Accepted" class="btn btn-success">
+                Accept
+            </button>
+            <button name="status" value="Rejected" class="btn btn-danger">
+                Reject
+            </button>
+        </form>
+        {% endif %}
+    </div>
+    {% else %}
+    <p class="text-muted mt-4">No applications received yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

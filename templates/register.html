@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | HelpCircle{% endblock %}
+
+{% block content %}
+
+<section class="register-section">
+    <div class="container">
+
+        <div class="register-card">
+
+            <div class="text-center mb-4">
+                <h2>Create Your Account</h2>
+                <p class="text-muted">
+                    Join HelpCircle and explore opportunities in Pune.
+                </p>
+            </div>
+
+            <form action="/register" method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name"
+                           class="form-control"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email"
+                           class="form-control"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" name="phone"
+                           class="form-control"
+                           placeholder="Enter your phone number"
+                           pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Your Locality in Pune</label>
+                    <select name="locality" class="form-select" required>
+                        <option value="">Select your locality</option>
+                        <option>Pimpri</option>
+                        <option>Chinchwad</option>
+                        <option>Rahatani</option>
+                        <option>Wakad</option>
+                        <option>Hinjawadi</option>
+                        <option>Baner</option>
+                        <option>Aundh</option>
+                        <option>Kothrud</option>
+                        <option>Hadapsar</option>
+                        <option>Shivajinagar</option>
+                        <option>Other Pune locality</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Register As</label>
+
+                    <select name="role" id="role"
+                            class="form-select" required>
+                        <option value="">Choose account type</option>
+                        <option value="volunteer">Volunteer</option>
+                        <option value="provider">Opportunity Provider</option>
+                    </select>
+                </div>
+
+                <div class="mb-3" id="organizationField" hidden>
+                    <label class="form-label">
+                        Organization / Business Name
+                    </label>
+                    <input type="text" name="organization"
+                           id="organization"
+                           class="form-control"
+                           placeholder="Enter organization name">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password"
+                           class="form-control"
+                           placeholder="Create a password"
+                           minlength="8" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirm_password"
+                           class="form-control"
+                           placeholder="Confirm your password"
+                           minlength="8" required>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="text-center mt-4 mb-0">
+                Already have an account?
+                <a href="/login" class="text-success">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

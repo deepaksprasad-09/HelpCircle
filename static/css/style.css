@@ -1,0 +1,264 @@
+body {
+    background: #faf9f3;
+    color: #26352c;
+    font-family: Arial, sans-serif;
+}
+
+.navbar-brand {
+    font-size: 25px;
+}
+
+.nav-link {
+    margin-left: 10px;
+}
+
+.hero {
+    background: #eef5e9;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: #27834b;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #66736a;
+    font-size: 18px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid #e6ece3;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.feature-card h3 {
+    color: #27834b;
+    margin-bottom: 15px;
+}
+
+.feature-card p,
+.feature-card li {
+    color: #66736a;
+    line-height: 1.8;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e6ece3;
+    border-radius: 10px;
+    padding: 22px 15px;
+    height: 100%;
+}
+
+.category-card h5 {
+    color: #27834b;
+}
+
+.category-card p {
+    color: #66736a;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.cta-section {
+    background: #27834b;
+    color: white;
+    padding: 65px 20px;
+}
+
+.cta-section p {
+    margin: 15px 0 25px;
+}
+
+.footer {
+    background: white;
+    border-top: 1px solid #e6ece3;
+    padding: 30px 15px;
+    color: #66736a;
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 70px 15px;
+    }
+
+    .hero .btn {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+    }
+
+    .feature-card {
+        padding: 22px;
+    }
+}
+
+.register-section {
+    padding: 60px 15px;
+}
+
+.register-card {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border: 1px solid #e6ece3;
+    border-radius: 14px;
+}
+
+.register-card h2 {
+    color: #27834b;
+    font-weight: 700;
+}
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #27834b;
+    box-shadow: 0 0 0 0.2rem rgba(39, 131, 75, 0.12);
+}
+
+@media (max-width: 576px) {
+    .register-section {
+        padding: 30px 12px;
+    }
+
+    .register-card {
+        padding: 22px;
+    }
+}
+.login-section {
+    padding: 80px 15px;
+}
+
+.login-card {
+    max-width: 450px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid #e6ece3;
+    border-radius: 14px;
+}
+
+.login-card h2 {
+    color: #27834b;
+    font-weight: 700;
+}
+
+.login-card .form-control {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+    .login-section {
+        padding: 40px 12px;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+}
+
+.page-header {
+    background: #eef5e9;
+    padding: 55px 15px;
+}
+
+.page-header h1 {
+    color: #27834b;
+    font-weight: 700;
+}
+
+.page-header p {
+    color: #66736a;
+    margin-bottom: 0;
+}
+
+.filter-box {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e6ece3;
+    border-radius: 12px;
+}
+
+.opportunity-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e6ece3;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.opportunity-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.opportunity-card h4 {
+    color: #27834b;
+    font-weight: 700;
+}
+
+.detail-card {
+    background: white;
+    border: 1px solid #e6ece3;
+    border-radius: 14px;
+    padding: 35px;
+}
+
+.detail-card h1 {
+    color: #27834b;
+    font-weight: 700;
+}
+
+.benefit-item {
+    background: #eef5e9;
+    padding: 15px;
+    border-radius: 8px;
+    height: 100%;
+}
+
+@media (max-width: 576px) {
+    .detail-card {
+        padding: 20px;
+    }
+}
+
+.form-card {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border: 1px solid #e6ece3;
+    border-radius: 14px;
+}
+
+.form-card .form-control,
+.form-card .form-select {
+    padding: 11px;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+@media (max-width: 576px) {
+    .form-card {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Opportunity | HelpCircle{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="form-card">
+
+        <h2 class="text-success">Edit Opportunity</h2>
+
+        <p class="text-muted">
+            Update your opportunity details.
+            Your changes will be sent to the admin for approval again.
+        </p>
+
+        <form method="POST" action="{{ url_for('edit_opportunity', id=opportunity.id) }}">
+
+            <!-- OPPORTUNITY TITLE -->
+            <div class="mb-3">
+                <label class="form-label">Opportunity Title</label>
+
+                <input type="text" name="title" class="form-control" value="{{ opportunity.title }}" required>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+
+                <textarea name="description" class="form-control" rows="5"
+                    required>{{ opportunity.description }}</textarea>
+            </div>
+
+            <!-- LOCATION -->
+            <div class="mb-3">
+                <label class="form-label">Location in Pune</label>
+
+                <input type="text" name="location" class="form-control" value="{{ opportunity.location }}" required>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn btn-success">
+                    Update Opportunity
+                </button>
+
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

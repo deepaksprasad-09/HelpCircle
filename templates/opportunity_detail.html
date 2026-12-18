@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Opportunity Details | HelpCircle{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="detail-card">
+
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+            <span class="badge bg-success-subtle text-success">
+                {{ opportunity.category }}
+            </span>
+
+            <span class="badge bg-light text-dark">
+                {{ opportunity.payment_type }}
+            </span>
+        </div>
+
+        <h1 class="mt-3">{{ opportunity.title }}</h1>
+
+        <p class="text-muted">
+            Posted by {{ opportunity.provider_name }}
+        </p>
+
+        <hr>
+
+        <h5>About this opportunity</h5>
+        <p>{{ opportunity.description }}</p>
+
+        <div class="row g-3 mt-3">
+
+            <div class="col-md-6">
+                <strong>Location</strong>
+                <p>{{ opportunity.location }}, Pune</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Category</strong>
+                <p>{{ opportunity.category }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Start Date</strong>
+                <p>{{ opportunity.start_date }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>End Date</strong>
+                <p>{{ opportunity.end_date }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Volunteers Required</strong>
+                <p>{{ opportunity.volunteers_required }}</p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Working Hours</strong>
+                <p>{{ opportunity.working_hours }}</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h4>Payment and Benefits</h4>
+
+        {% if opportunity.payment_type == "Paid" %}
+        <p class="text-success fw-bold">
+            Payment: ₹{{ opportunity.payment_amount }}
+            {{ opportunity.payment_basis }}
+        </p>
+        {% else %}
+        <p>Unpaid opportunity</p>
+        {% endif %}
+
+        <div class="row g-3">
+
+            {% for benefit in benefits %}
+            <div class="col-md-6">
+                <div class="benefit-item">
+                    <strong>{{ benefit.benefit_type }}</strong>
+                    <p class="mb-0">{{ benefit.details }}</p>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <hr>
+
+        <h5>Eligibility Requirements</h5>
+        <p>{{ opportunity.requirements }}</p>
+
+        <form action="/apply/{{ opportunity.id }}" method="POST">
+            <button type="submit" class="btn btn-success btn-lg">
+                Apply for This Opportunity
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

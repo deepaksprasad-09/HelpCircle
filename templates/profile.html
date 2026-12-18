@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% block title %}My Profile | HelpCircle{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="form-card">
+        <h2 class="text-success">My Profile</h2>
+
+        <form method="POST" action="/profile">
+            <label class="form-label">Full Name</label>
+            <input name="name" class="form-control mb-3"
+                   value="{{ user.name }}" required>
+
+            <label class="form-label">Email</label>
+            <input class="form-control mb-3"
+                   value="{{ user.email }}" disabled>
+
+            <label class="form-label">Phone</label>
+            <input name="phone" class="form-control mb-3"
+                   value="{{ user.phone }}" required>
+
+            <label class="form-label">Locality</label>
+            <input name="locality" class="form-control mb-3"
+                   value="{{ user.locality }}" required>
+
+            <button class="btn btn-success w-100">Update Profile</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

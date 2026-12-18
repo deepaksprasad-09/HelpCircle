@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+{% block title %}My Applications | HelpCircle{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <h2>My Applications</h2>
+    <p class="text-muted">Track your volunteer applications.</p>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered bg-white">
+            <thead>
+                <tr>
+                    <th>Opportunity</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.title }}</td>
+                    <td>{{ application.location }}</td>
+                    <td>{{ application.start_date }}</td>
+                    <td>{{ application.status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center">
+                        You haven't applied for any opportunities yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

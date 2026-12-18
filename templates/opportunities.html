@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+
+{% block title %}Opportunities | HelpCircle{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1>Volunteer Opportunities</h1>
+        <p>Discover exciting opportunities available across Pune.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+
+    <!-- Search and Filters -->
+    <form action="/opportunities" method="GET" class="filter-box">
+
+        <div class="row g-3">
+
+            <div class="col-md-5">
+                <input type="text" name="search"
+                       class="form-control"
+                       placeholder="Search opportunities...">
+            </div>
+
+            <div class="col-md-3">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    <option value="Examination">Examination</option>
+                    <option value="Festival">Festival</option>
+                    <option value="Event">Event</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select name="payment" class="form-select">
+                    <option value="">All Payment</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Unpaid">Unpaid</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success w-100">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    <!-- Opportunity Cards -->
+    <div class="row g-4 mt-3">
+
+        {% for opportunity in opportunities %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="opportunity-card h-100">
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="badge bg-success-subtle text-success">
+                        {{ opportunity.category }}
+                    </span>
+
+                    <span class="badge bg-light text-dark">
+                        {{ opportunity.payment_type }}
+                    </span>
+                </div>
+
+                <h4>{{ opportunity.title }}</h4>
+
+                <p class="text-muted">
+                    {{ opportunity.description[:110] }}...
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ opportunity.location }}, Pune
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ opportunity.start_date }}
+                </p>
+
+                <p>
+                    <strong>Volunteers needed:</strong>
+                    {{ opportunity.volunteers_required }}
+                </p>
+
+                {% if opportunity.payment_type == "Paid" %}
+                <p class="text-success fw-bold">
+                    ₹{{ opportunity.payment_amount }}
+                </p>
+                {% else %}
+                <p class="text-muted fw-bold">Unpaid Opportunity</p>
+                {% endif %}
+
+                <a href="/opportunity/{{ opportunity.id }}"
+                   class="btn btn-outline-success w-100">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="col-12 text-center py-5">
+            <h4>No opportunities found</h4>
+            <p class="text-muted">
+                Please check again later for new opportunities in Pune.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
